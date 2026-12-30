@@ -1,4 +1,12 @@
-﻿A reminder to pause after a task, and a corner supervisor who makes sure you get back to work if you leave the popup open.
+A reminder to pause after a task, and a corner supervisor who makes sure you get back to work if you leave the popup open.
+
+## Three reminder modes
+
+Choose from **Reminder settings** in the popup:
+
+- **Music only**: popup plays music; no character, no shake, close it manually.
+- **Whip only**: no reminder music; task complete goes straight to the corner whip, sound, 赶紧干活 and window shake. A small **⚙ Reminder settings** pill at the bottom-left switches back to another mode.
+- **Both** (default): popup + music first; if still open when music ends, the whip, shout and shake sequence follows automatically.
 
 ## What it does
 
@@ -17,9 +25,9 @@ If music cannot start (autoplay blocked or load failure) and the popup stays ope
 
 ![Get back to work](screenshots/v2-shout.png)
 
-## Change the music
+## Reminder settings
 
-Click **Change music** in the reminder popup to choose one of the original built-in melodies (Aurora Chime, Starlight Lullaby, Bright Fanfare), pick a local audio file, or paste a direct `http://` / `https://` audio URL. Volume and preview are available too. Local choices stay on this computer.
+Click **Reminder settings** in the reminder popup to choose a reminder mode and one of the original built-in melodies (Aurora Chime, Starlight Lullaby, Bright Fanfare), pick a local audio file, or paste a direct `http://` / `https://` audio URL. Volume and preview are available too. Local choices stay on this computer.
 
 ![Change reminder music](screenshots/music-settings.png)
 

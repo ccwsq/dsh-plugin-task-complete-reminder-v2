@@ -1,4 +1,4 @@
-﻿param(
+param(
   [Parameter(Mandatory = $true)][int]$ProcessId,
   [int]$DurationMs = 500,
   [int]$Amplitude = 8,

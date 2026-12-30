@@ -1,8 +1,8 @@
-﻿# Task Complete Reminder v2 (Get Back to Work)
+# Task Complete Reminder v2 (Get Back to Work)
 
 **Publisher: mike wen**
 
-This is the independent **v2 strict edition** of the plugin. A finished task still shows a completion popup and plays changeable reminder music. If you leave the popup open until the music ends, the popup disappears automatically, an original chibi tiger supervisor appears in the bottom-right corner cracking a whip, the line **赶紧干活** pops up, and the DSH window shakes.
+This is the independent **v2 strict edition** of the plugin. After a task finishes you can choose one of three reminder modes: **Music only**, **Whip only**, or **Both**. In Both mode, a completion popup plays changeable reminder music; if you leave the popup open until the music ends, it disappears automatically, an original chibi tiger supervisor appears in the bottom-right corner cracking a whip, the line **赶紧干活** pops up, and the DSH window shakes.
 
 ## Two versions
 
@@ -19,9 +19,23 @@ The two versions are independent packages that can be published and installed se
 
 ![Get back to work](docs/screenshots/v2-shout.png)
 
-## v2 flow
+![Reminder settings: three reminder modes](docs/screenshots/music-settings.png)
 
-1. A top-level DSH session goes from running to stopped -> show a Task complete popup and play the reminder music (subagent completions are ignored).
+## Three reminder modes
+
+Click **Reminder settings** in the popup, or set `mode` in the profile configuration:
+
+| Mode | Name | Behaviour |
+|---|---|---|
+| `music` | Music only | Task complete -> popup + play the selected music -> popup stays open for manual close; no character, no whip sound, no window shake |
+| `whip` | Whip only | No music popup and no reminder music; task complete goes straight to the corner character, two whip sounds, 赶紧干活 and window shake |
+| `both` | Both (default) | Popup + music first; if still open when music ends, the popup closes and the whip, shout and shake sequence runs; a 10-second fallback triggers when music cannot start |
+
+Whip-only mode has no popup, so while its animation runs a small **⚙ Reminder settings** pill appears at the bottom-left; click it to switch back to the other modes.
+
+## Flow in Both mode
+
+1. In `mode: both`, a top-level DSH session goes from running to stopped -> show a Task complete popup and play the reminder music (subagent completions are ignored).
 2. When the music ends:
    - If the popup was already closed: stop here; no strict effects run.
    - If the popup is still open: it fades out in 0.25 seconds.
@@ -37,7 +51,7 @@ If music cannot start (autoplay blocked, load error, or bad URL) and the popup s
 ## Music
 
 - The public package embeds three original melodies: Aurora Chime, Starlight Lullaby and Bright Fanfare, all synthesized from scratch by `tools/generate_music.py`.
-- The **Change music** dialog still supports built-in tracks, a local MP3 / WAV / OGG / M4A file, a direct audio URL, preview, and volume. Choices persist.
+- **Reminder settings** supports the three reminder modes, built-in tracks, a local MP3 / WAV / OGG / M4A file, a direct audio URL, preview, and volume. Choices persist.
 - Author's note: the author's local checkout also contains `assets/music/dengdengdeng.mp3` from *Pleasant Goat and Big Big Wolf*. Its rights belong to the original rights holders, it is not covered by the MIT License, and it is ignored by `.gitignore`; it is **not part of the public GitHub repository, npm tarball or marketplace package**. It is only embedded when a local checkout has that file and runs a normal local build. The public package defaults to the original Aurora Chime.
 
 ## Window shake
@@ -86,6 +100,7 @@ Set defaults in the profile `cordis.patch.yml`:
   name: dsh-plugin-task-complete-reminder-v2
   config:
     enabled: true
+    mode: both              # music | whip | both
     music: aurora            # aurora | starlight | victory | custom
     customMusicUrl: ''       # http(s) or data URL when music is custom
     volume: 0.8              # 0 to 1
@@ -94,6 +109,7 @@ Set defaults in the profile `cordis.patch.yml`:
 | Field | Default | Meaning |
 |---|---|---|
 | `enabled` | `true` | Enable the completion reminder. `false` silences the whole plugin. |
+| `mode` | `both` | Reminder mode: `music` (music only), `whip` (whip only), or `both`. |
 | `music` | `aurora` | Built-in track: `aurora`, `starlight`, `victory`, or `custom`; a direct audio URL is also accepted. A local build may optionally include `dengdengdeng`. |
 | `customMusicUrl` | `''` | Direct audio URL used when `music` is `custom`. |
 | `volume` | `0.8` | Default volume in `0`-`1`; the whip sound uses the same volume. |
@@ -107,7 +123,7 @@ npm install
 npm run build                        # normal local build; embeds optional local track when present
 EXCLUDE_LOCAL_BGM=1 npm run build    # public release build: only the three original melodies
 npm test                             # manifest, Host schema, inline assets and helper files
-node tools/browser-e2e.mjs --screenshots   # 13 real-browser scenarios + refresh screenshots
+node tools/browser-e2e.mjs --screenshots   # 16 real-browser scenarios + refresh screenshots
 ```
 
 Regenerate original assets (requires Python + numpy and ffmpeg):

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Synthesize an original whip whoosh + crack sound effect.
 
 No recording or third-party sample is used. The output is a 44.1 kHz stereo

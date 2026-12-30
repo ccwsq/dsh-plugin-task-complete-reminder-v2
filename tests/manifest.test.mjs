@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict'
+import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
@@ -12,7 +12,7 @@ const includeLocalBgm = hasLocalBgm && process.env.EXCLUDE_LOCAL_BGM !== '1'
 
 test('manifest declares an independent v2 DSH bundle, browser face and publisher metadata', () => {
   assert.equal(manifest.name, 'dsh-plugin-task-complete-reminder-v2')
-  assert.equal(manifest.version, '2.0.0')
+  assert.equal(manifest.version, '2.1.0')
   assert.equal(manifest.author, 'mike wen')
   assert.equal(manifest.license, 'MIT')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
@@ -40,6 +40,7 @@ test('host face exports the v2 config schema and registers the native shake chan
   assert.equal(typeof mod.apply, 'function')
   const config = mod.Config({})
   assert.equal(config.music.get(), 'aurora')
+  assert.equal(config.mode.get(), 'both')
   assert.ok(config.enabled && typeof config.enabled.get === 'function')
   assert.ok(config.music && typeof config.music.get === 'function')
   assert.ok(config.volume && typeof config.volume.get === 'function')
@@ -87,3 +88,4 @@ test('shipped music, character, native-shake helper and documentation assets exi
     assert.ok(existsSync(join(root, file)), `${file} should exist`)
   }
 })
+

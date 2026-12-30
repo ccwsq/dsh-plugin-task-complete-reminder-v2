@@ -23,6 +23,7 @@ const POPUP_FADE_MS = 250
 const WHIP_DURATION_MS = 2000
 const SHOUT_DURATION_MS = 3000
 const STRICT_FALLBACK_MS = 10000
+const REMINDER_MODES = new Set(['music', 'whip', 'both'])
 const CONTENT_SHAKE_MS = 520
 
 // Replaced at build time with { dengdengdeng: 'data:audio/mpeg;base64,...', ... }.
@@ -70,15 +71,23 @@ const STRINGS = {
     play: '试听',
     playing: '播放中…',
     playMusic: '播放音乐',
-    changeMusic: '更换音乐',
+    changeMusic: '提醒设置',
     dismiss: '知道了',
     close: '关闭',
-    savedNotice: '已保存，下次任务完成时会播放这段音乐。',
+    savedNotice: '已保存，下次任务完成时会按新的提醒设置生效。',
     shoutText: '赶紧干活',
     autoplayBlocked: '浏览器阻止了自动播放，请点击「播放音乐」。',
     playError: '无法播放这段音乐，请检查文件或链接后重试。',
-    settingsTitle: '更换提醒音乐',
-    settingsSubtitle: '选择内置旋律，或换成你自己的音频文件 / 链接。',
+    settingsTitle: '提醒设置',
+    settingsSubtitle: '选择提醒方式、内置旋律，或换成你自己的音频文件 / 链接。',
+    reminderMode: '提醒方式',
+    modeMusic: '只播放音乐',
+    modeMusicHint: '任务完成后弹窗播放音乐，不触发挥鞭',
+    modeWhip: '只有挥鞭子',
+    modeWhipHint: '不播放音乐，直接出现角色挥鞭、赶紧干活并震动窗口',
+    modeBoth: '两者都有',
+    modeBothHint: '先弹窗播放音乐；音乐结束仍未关闭时再挥鞭督促',
+    strictSettings: '提醒设置',
     builtinSection: '内置音乐',
     customSection: '自定义音乐',
     customTrackName: '自定义音频',
@@ -112,15 +121,23 @@ const STRINGS = {
     play: 'Play',
     playing: 'Playing…',
     playMusic: 'Play music',
-    changeMusic: 'Change music',
+    changeMusic: 'Reminder settings',
     dismiss: 'Got it',
     close: 'Close',
-    savedNotice: 'Saved. This music will play the next time a task completes.',
+    savedNotice: 'Saved. The new reminder settings will apply next time.',
     shoutText: '赶紧干活',
     autoplayBlocked: 'Autoplay was blocked. Click "Play music" to hear the reminder.',
     playError: 'This audio could not be played. Check the file or link and try again.',
-    settingsTitle: 'Change reminder music',
-    settingsSubtitle: 'Pick a built-in melody, or use your own audio file or link.',
+    settingsTitle: 'Reminder settings',
+    settingsSubtitle: 'Choose how to remind you, pick a built-in melody, or use your own audio file or link.',
+    reminderMode: 'Reminder mode',
+    modeMusic: 'Music only',
+    modeMusicHint: 'Show the popup and play music; no whip sequence',
+    modeWhip: 'Whip only',
+    modeWhipHint: 'No music; go straight to the corner whip, shout and window shake',
+    modeBoth: 'Both',
+    modeBothHint: 'Play music first, then whip if the popup is still open when music ends',
+    strictSettings: 'Reminder settings',
     builtinSection: 'Built-in music',
     customSection: 'Custom music',
     customTrackName: 'Custom audio',
@@ -218,8 +235,10 @@ function readStoredPreferences() {
     if (!parsed || typeof parsed !== 'object') return null
     const trackId = BUILTIN_IDS.has(parsed.trackId) || parsed.trackId === 'custom' ? parsed.trackId : null
     if (!trackId) return null
+    const mode = REMINDER_MODES.has(parsed.mode) ? parsed.mode : undefined
     return {
       trackId,
+      ...(mode === undefined ? {} : { mode }),
       volume: clamp(parsed.volume, 0, 1),
       customName: typeof parsed.customName === 'string' ? parsed.customName : '',
       customUrl: normalizeAudioUrl(parsed.customUrl),
@@ -677,6 +696,29 @@ const STYLE_TEXT = `
   visibility: visible;
   animation: dsh-tcr-shout-in 360ms cubic-bezier(0.18, 1.45, 0.38, 1) both;
 }
+#${ROOT_ID} .dsh-tcr-strict-settings {
+  position: fixed;
+  left: clamp(10px, 2.4vw, 28px);
+  bottom: clamp(10px, 2.4vh, 26px);
+  z-index: 5;
+  pointer-events: auto;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--dsw-alias-border-l2, rgba(128, 138, 158, 0.28));
+  background: var(--dsw-alias-bg-layer-2, #ffffff);
+  color: var(--dsw-alias-label-secondary, #5c6472);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--dsw-elevation-panel, 0 8px 24px rgba(8, 14, 30, 0.22));
+  cursor: pointer;
+  opacity: 0.9;
+}
+#${ROOT_ID} .dsh-tcr-strict-settings:hover { opacity: 1; background: var(--dsw-alias-bg-layer-3, rgba(128, 138, 158, 0.14)); }
+#${ROOT_ID} .dsh-tcr-strict-settings:focus-visible { outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, #6078ff); outline-offset: 2px; }
 html.dsh-tcr-v2-content-shake { animation: dsh-tcr-window-shake 500ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; will-change: transform; }
 @keyframes dsh-tcr-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes dsh-tcr-pop-out {
@@ -775,6 +817,8 @@ const ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path 
 const NOTE_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6.6l9-2v10.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.7" cy="18.1" r="2.6" stroke="currentColor" stroke-width="1.8"/><circle cx="15.7" cy="15.5" r="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M9 10.1l9-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
 const CHECK_SVG = '<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.2 6.2l2.4 2.4 5.2-5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 const WAVE_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+const WHIP_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19c5-1 9-4 11-8 1.5-3-1-6-4-5.5-2 .4-3 2-2.2 3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19l3-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+const BOTH_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" fill="currentColor"/></svg>'
 const FILE_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V5m0 0L8.4 8.6M12 5l3.6 3.6M5 15v2.2A2.8 2.8 0 0 0 7.8 20h8.4a2.8 2.8 0 0 0 2.8-2.8V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 function element(tag, options, children) {
@@ -828,6 +872,7 @@ let pendingPlayback = false
 let lastPlayback = null
 let notice = null // { text, tone }
 let settingsDraft = null
+let settingsOrigin = null
 let currentCompletion = null
 let previousFocus = null
 let seenRunning = new Map()
@@ -857,36 +902,47 @@ function defaultTrackId() {
   return (AVAILABLE_TRACKS[0] && AVAILABLE_TRACKS[0].id) || 'aurora'
 }
 
+function normalizeMode(value, fallback) {
+  return REMINDER_MODES.has(value) ? value : fallback
+}
+
 function readConfigValues() {
   const enabled = readSyncedField('enabled', true) !== false
   const volume = clamp(readSyncedField('volume', DEFAULT_VOLUME), 0, 1)
+  const mode = normalizeMode(String(readSyncedField('mode', 'both') || 'both').trim(), 'both')
   const fallbackTrackId = defaultTrackId()
   const rawMusic = String(readSyncedField('music', fallbackTrackId) || fallbackTrackId).trim()
   const rawCustomUrl = String(readSyncedField('customMusicUrl', '') || '').trim()
   const configUrl = normalizeAudioUrl(rawCustomUrl)
+  const base = { enabled, volume, mode }
   if (BUILTIN_IDS.has(rawMusic)) {
-    return { enabled, volume, trackId: rawMusic, customUrl: configUrl }
+    return { ...base, trackId: rawMusic, customUrl: configUrl }
   }
   const directUrl = normalizeAudioUrl(rawMusic)
-  if (directUrl) return { enabled, volume, trackId: 'custom', customUrl: directUrl }
-  if (rawMusic === 'custom') return { enabled, volume, trackId: 'custom', customUrl: configUrl }
-  return { enabled, volume, trackId: fallbackTrackId, customUrl: configUrl }
+  if (directUrl) return { ...base, trackId: 'custom', customUrl: directUrl }
+  if (rawMusic === 'custom') return { ...base, trackId: 'custom', customUrl: configUrl }
+  return { ...base, trackId: fallbackTrackId, customUrl: configUrl }
 }
 
 function effectivePreferences() {
   const config = readConfigValues()
   const saved = localPreferences
   if (!saved) {
-    return { enabled: config.enabled, trackId: config.trackId, volume: config.volume, customName: '', customUrl: config.customUrl }
+    return { enabled: config.enabled, mode: config.mode, trackId: config.trackId, volume: config.volume, customName: '', customUrl: config.customUrl }
   }
   const savedTrackId = saved.trackId === 'custom' || BUILTIN_IDS.has(saved.trackId) ? saved.trackId : config.trackId
   return {
     enabled: config.enabled,
+    mode: normalizeMode(saved.mode, config.mode),
     trackId: savedTrackId,
     volume: clamp(saved.volume, 0, 1),
     customName: saved.customName || '',
     customUrl: saved.customUrl || config.customUrl || '',
   }
+}
+
+function effectiveMode() {
+  return effectivePreferences().mode
 }
 
 function effectiveBuiltinFallback() {
@@ -1085,7 +1141,7 @@ async function playSource(source, volume, options) {
     }
     audioState = 'idle'
     updatePlaybackUi()
-    if (opts.remind && view === 'reminder' && currentCompletion) {
+    if (opts.remind && view === 'reminder' && currentCompletion && effectiveMode() === 'both') {
       beginStrictSequence('music-ended')
     }
   }
@@ -1191,10 +1247,12 @@ function strictLater(token, delay, action) {
 
 function armStrictFallback() {
   clearStrictFallback()
+  if (effectiveMode() !== 'both') return
   strictFallbackTimer = setTimeout(() => {
     strictFallbackTimer = null
     if (strictStage !== 'idle') return
     if (view !== 'reminder' || !currentCompletion) return
+    if (effectiveMode() !== 'both') return
     if (audioState === 'playing') return
     beginStrictSequence('music-unavailable')
   }, STRICT_FALLBACK_MS)
@@ -1280,6 +1338,19 @@ function mountStrictOverlay(stage) {
     className: 'dsh-tcr-strict',
     attrs: { 'data-stage': stage, 'data-dsh-task-complete-reminder-v2': '' },
   }, [stageEl])
+  if (effectiveMode() === 'whip') {
+    overlay.appendChild(element('button', {
+      type: 'button',
+      className: 'dsh-tcr-strict-settings',
+      text: '\u2699 ' + translate('strictSettings'),
+      attrs: { 'data-role': 'strict-settings', 'aria-label': translate('strictSettings') },
+      onClick: (event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        void openStrictSettings()
+      },
+    }))
+  }
   rootElement.replaceChildren(overlay)
 }
 
@@ -1308,6 +1379,7 @@ function startWhipStage(token) {
 }
 
 function beginStrictSequence(reason) {
+  if (effectiveMode() !== 'both') return
   if (strictStage !== 'idle') return
   if (view !== 'reminder' || !currentCompletion) return
   clearStrictFallback()
@@ -1332,6 +1404,22 @@ function beginStrictSequence(reason) {
   })
 }
 
+function startStrictImmediate() {
+  cancelStrictSequence()
+  stopAudio()
+  pendingPlayback = false
+  notice = null
+  const token = strictToken
+  strictStage = 'whip'
+  view = 'strict'
+  if (rootElement) {
+    rootElement.hidden = false
+    rootElement.classList.add('dsh-tcr-root-strict')
+    mountStrictOverlay('whip')
+  }
+  startWhipStage(token)
+}
+
 function dismissStrict() {
   if (view !== 'strict' && strictStage === 'idle') return
   cancelStrictSequence()
@@ -1339,6 +1427,7 @@ function dismissStrict() {
   currentCompletion = null
   notice = null
   settingsDraft = null
+  settingsOrigin = null
   if (rootElement) rootElement.classList.remove('dsh-tcr-root-strict')
   render()
   restorePreviousFocus()
@@ -1355,6 +1444,7 @@ function buildSettingsDraft() {
     else if (hasUrl) customName = labelForUrl(preferences.customUrl)
   }
   return {
+    mode: preferences.mode,
     trackId: preferences.trackId,
     volume: preferences.volume,
     customKind: kind,
@@ -1386,6 +1476,34 @@ function renderTrackCard(track, selected, glyphSvg) {
   ])
 }
 
+function renderModeCard(id, title, hint, glyphSvg, selected) {
+  return element('button', {
+    type: 'button',
+    className: 'dsh-tcr-track dsh-tcr-mode-card',
+    attrs: { role: 'radio', 'aria-checked': selected ? 'true' : 'false', 'data-mode': id },
+    onClick: () => selectDraftMode(id),
+  }, [
+    element('span', { className: 'dsh-tcr-track-check', html: CHECK_SVG }),
+    element('span', { className: 'dsh-tcr-track-glyph', html: glyphSvg }),
+    element('span', { className: 'dsh-tcr-track-text' }, [
+      element('span', { className: 'dsh-tcr-track-name', text: title }),
+      element('span', { className: 'dsh-tcr-track-hint', text: hint }),
+    ]),
+  ])
+}
+
+function selectDraftMode(modeId) {
+  if (!settingsDraft) return
+  settingsDraft.mode = normalizeMode(modeId, 'both')
+  settingsDraft.error = ''
+  settingsDraft.localNotice = ''
+  stopAudio()
+  audioState = 'idle'
+  render()
+  const target = rootElement && rootElement.querySelector('[data-mode="' + settingsDraft.mode + '"]')
+  if (target && typeof target.focus === 'function') target.focus({ preventScroll: true })
+}
+
 function customStatusText(draft) {
   if (draft.file) return translate('customConfiguredFile', { name: draft.file.name })
   if (draft.customKind === 'file' && customBlob) return translate('customConfiguredFile', { name: draft.customName || customBlob.name || translate('customSourceName') })
@@ -1414,6 +1532,11 @@ function selectDraftTrack(trackId) {
 function renderSettingsCard() {
   const draft = settingsDraft || buildSettingsDraft()
   settingsDraft = draft
+  const modeCards = element('div', { className: 'dsh-tcr-track-list', attrs: { role: 'radiogroup', 'aria-label': translate('reminderMode') } }, [
+    renderModeCard('music', translate('modeMusic'), translate('modeMusicHint'), NOTE_SVG, draft.mode === 'music'),
+    renderModeCard('whip', translate('modeWhip'), translate('modeWhipHint'), WHIP_SVG, draft.mode === 'whip'),
+    renderModeCard('both', translate('modeBoth'), translate('modeBothHint'), BOTH_SVG, draft.mode === 'both'),
+  ])
   const cards = element('div', { className: 'dsh-tcr-track-list', attrs: { role: 'radiogroup', 'aria-label': translate('builtinSection') } })
   for (const track of AVAILABLE_TRACKS) {
     cards.appendChild(renderTrackCard({
@@ -1524,6 +1647,10 @@ function renderSettingsCard() {
         attrs: { 'aria-label': translate('close') },
         onClick: closeSettings,
       }),
+    ]),
+    element('div', { className: 'dsh-tcr-section' }, [
+      element('div', { className: 'dsh-tcr-section-title' }, [element('span', { text: translate('reminderMode') })]),
+      modeCards,
     ]),
     element('div', { className: 'dsh-tcr-section' }, [
       element('div', { className: 'dsh-tcr-section-title' }, [element('span', { text: translate('builtinSection') })]),
@@ -1688,10 +1815,21 @@ function restorePreviousFocus() {
 function showReminder(completion) {
   const config = readConfigValues()
   if (!config.enabled) return
+  const mode = effectivePreferences().mode
   const wasOverlay = view === 'closed' || view === 'strict'
   cancelStrictSequence()
   currentCompletion = completion
   notice = null
+  if (mode === 'whip') {
+    if (view === 'settings') {
+      settingsDraft = null
+      settingsOrigin = null
+    } else if (wasOverlay) {
+      previousFocus = document.activeElement
+    }
+    startStrictImmediate()
+    return
+  }
   if (view !== 'settings') {
     if (wasOverlay) previousFocus = document.activeElement
     view = 'reminder'
@@ -1699,7 +1837,7 @@ function showReminder(completion) {
     if (wasOverlay) focusFirst('[data-action="dismiss"]')
   }
   void playReminderMusic()
-  armStrictFallback()
+  if (mode === 'both') armStrictFallback()
 }
 
 function dismissReminder() {
@@ -1710,20 +1848,21 @@ function dismissReminder() {
   currentCompletion = null
   notice = null
   settingsDraft = null
+  settingsOrigin = null
   render()
   restorePreviousFocus()
 }
 
-async function openSettings() {
-  if (view === 'settings') return
+async function showSettingsPanel(origin) {
   clearStrictFallback()
   clearStrictTimers()
   strictStage = 'idle'
   pendingPlayback = false
-  if (!currentCompletion) previousFocus = document.activeElement
-  await loadCustomBlob()
   stopAudio()
   audioState = 'idle'
+  if (!currentCompletion) previousFocus = document.activeElement
+  await loadCustomBlob()
+  settingsOrigin = origin || null
   settingsDraft = buildSettingsDraft()
   view = 'settings'
   notice = null
@@ -1731,19 +1870,35 @@ async function openSettings() {
   focusFirst('[data-track="' + settingsDraft.trackId + '"]')
 }
 
+function openSettings() {
+  if (view === 'settings') return
+  void showSettingsPanel(view === 'reminder' ? 'reminder' : null)
+}
+
+async function openStrictSettings() {
+  if (view !== 'strict') return
+  cancelStrictSequence()
+  await showSettingsPanel('strict')
+}
+
 function closeSettings() {
   if (view !== 'settings') return
+  const origin = settingsOrigin
+  settingsOrigin = null
   settingsDraft = null
   stopAudio()
   audioState = 'idle'
-  if (currentCompletion) {
+  const mode = effectiveMode()
+  if (origin === 'reminder' && currentCompletion && mode !== 'whip') {
     view = 'reminder'
     render()
     focusFirst('[data-action="dismiss"]')
     void playReminderMusic()
-    armStrictFallback()
+    if (mode === 'both') armStrictFallback()
   } else {
     view = 'closed'
+    currentCompletion = null
+    notice = null
     render()
     restorePreviousFocus()
   }
@@ -1856,6 +2011,7 @@ async function saveSettings() {
     }
   }
   const preferences = {
+    mode: normalizeMode(draft.mode, 'both'),
     trackId: draft.trackId,
     volume: clamp(draft.volume, 0, 1),
     customName: draft.customName || '',
@@ -1863,18 +2019,28 @@ async function saveSettings() {
   }
   localPreferences = preferences
   writeStoredPreferences(preferences)
+  const origin = settingsOrigin
+  settingsOrigin = null
   settingsDraft = null
   stopAudio()
   audioState = 'idle'
-  notice = { text: translate('savedNotice'), tone: 'success' }
-  if (currentCompletion) {
-    view = 'reminder'
-    render()
-    focusFirst('[data-action="dismiss"]')
-    void playReminderMusic()
-    armStrictFallback()
+  const mode = effectiveMode()
+  if (origin === 'reminder' && currentCompletion) {
+    if (mode === 'whip') {
+      notice = null
+      startStrictImmediate()
+    } else {
+      notice = { text: translate('savedNotice'), tone: 'success' }
+      view = 'reminder'
+      render()
+      focusFirst('[data-action="dismiss"]')
+      void playReminderMusic()
+      if (mode === 'both') armStrictFallback()
+    }
   } else {
     view = 'closed'
+    currentCompletion = null
+    notice = null
     render()
     restorePreviousFocus()
   }
@@ -1962,7 +2128,11 @@ function handleKeydown(event) {
 
 function handleGlobalGesture(event) {
   if (view === 'strict') {
-    if (event && event.type === 'pointerdown') dismissStrict()
+    if (event && event.type === 'pointerdown') {
+      const target = event.target
+      if (target && typeof target.closest === 'function' && target.closest('[data-role="strict-settings"]')) return
+      dismissStrict()
+    }
     return
   }
   if (view === 'reminder' && strictStage === 'exiting' && event && event.type === 'pointerdown') {
@@ -2008,6 +2178,7 @@ async function activate(ctx, config) {
   view = 'closed'
   notice = null
   settingsDraft = null
+  settingsOrigin = null
   currentCompletion = null
   seenRunning = new Map()
   sessionsReady = false
@@ -2059,6 +2230,7 @@ async function activate(ctx, config) {
     customBlob = null
     customBlobPromise = null
     settingsDraft = null
+    settingsOrigin = null
     currentCompletion = null
     notice = null
     view = 'closed'

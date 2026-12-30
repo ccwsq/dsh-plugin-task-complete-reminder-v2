@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-task-complete-reminder-v2",
-  "version": "2.0.0",
-  "description": "Task completion popup with reminder music, then a corner whip-cracking character, a \"赶紧干活\" shout and a native DSH window shake if the popup is left open when the music ends. Publisher: mike wen.",
+  "version": "2.1.0",
+  "description": "Task completion popup with selectable reminder modes: music only, whip only, or both. Music mode plays changeable reminder music; whip mode shows an original corner character, 赶紧干活 shout and native DSH window shake. Publisher: mike wen.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",

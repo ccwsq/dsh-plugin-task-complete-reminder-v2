@@ -1,8 +1,8 @@
-﻿# 任务完成提醒 v2（赶紧干活）
+# 任务完成提醒 v2（赶紧干活）
 
 **发布人 / Publisher: mike wen**
 
-这是独立于原版的 **v2 督促版** 插件。任务完成后仍然先弹出提醒并播放可更换的音乐；如果音乐播完时你还没关掉弹窗，弹窗会自动消失，屏幕右下角出现一只原创的 Q 版老虎监工挥舞鞭子，随后弹出「赶紧干活」，同时震动 DSH 窗口。
+这是独立于原版的 **v2 督促版** 插件。任务完成后可以选择三种提醒方式：**只播放音乐**、**只有挥鞭子**、或 **两者都有**。两者都有时，先弹出提醒并播放可更换的音乐；如果音乐播完时还没关掉弹窗，弹窗自动消失，右下角出现原创 Q 版老虎监工挥舞鞭子，随后弹出「赶紧干活」，同时震动 DSH 窗口。
 
 ## 两个版本
 
@@ -19,9 +19,23 @@
 
 ![赶紧干活](docs/screenshots/v2-shout.png)
 
-## 新版本流程
+![提醒设置：三种提醒方式](docs/screenshots/music-settings.png)
 
-1. 顶层 DSH 会话从运行中变为结束 → 弹出「任务已完成」提醒并播放音乐（子代理结束不会触发）。
+## 三种提醒方式
+
+在提醒弹窗点「提醒设置」，或直接在 profile 配置里设置 `mode`：
+
+| 模式值 | 名称 | 行为 |
+|---|---|---|
+| `music` | 只播放音乐 | 任务完成 → 弹窗 + 播放当前音乐 → 保持弹窗等待手动关闭；不出现角色、不播放鞭子音效、不震动窗口 |
+| `whip` | 只有挥鞭子 | 不显示音乐弹窗、不播放提醒音乐；任务完成直接出现角落角色挥鞭、两次鞭子音效、「赶紧干活」和窗口震动 |
+| `both` | 两者都有（默认） | 任务完成先弹窗播放音乐；音乐结束仍未关闭时自动关窗并进入挥鞭、文字和震动流程；音乐无法播放时 10 秒后兜底触发 |
+
+只有挥鞭子模式没有弹窗入口，因此该模式播放动画时左下角会出现一个小的 **⚙ 提醒设置** 按钮，点击即可切换回另外两种模式。
+
+## 两者都有时的流程
+
+1. `mode: both` 下，顶层 DSH 会话从运行中变为结束 → 弹出「任务已完成」提醒并播放音乐（子代理结束不会触发）。
 2. 音乐播放结束：
    - 如果弹窗已经被关闭：流程结束，不触发后续任何效果。
    - 如果弹窗仍然开着：弹窗在 0.25 秒内淡出消失。
@@ -37,7 +51,7 @@
 ## 音乐
 
 - 公开包内置三首原创旋律：极光晨钟、星河小夜曲、轻快凯旋，均由 `tools/generate_music.py` 从零合成。
-- 弹窗上仍可点「更换音乐」：可切换内置曲目，也可选择本地 MP3 / WAV / OGG / M4A 等文件，或填写音频直链；音量可调，选择会持久保存。
+- 在提醒设置里可以切换提醒方式、内置曲目、本地 MP3 / WAV / OGG / M4A 文件或音频直链；音量和选择会持久保存。
 - 说明：作者本机仓库还放了一个仅本地使用的第四首音频 `assets/music/dengdengdeng.mp3`（来自《喜羊羊与灰太狼》，版权归原权利人，不在 MIT 许可内）。它被 `.gitignore` 排除，**不会进入 GitHub 仓库、公开压缩包或插件市场**；只有本机存在该文件并执行普通本地构建时，才会额外内联为第四首内置曲目。公开包默认曲目为原创的「极光晨钟」。
 
 ## 窗口震动说明
@@ -86,6 +100,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-plugin-task-complete-reminder
   name: dsh-plugin-task-complete-reminder-v2
   config:
     enabled: true
+    mode: both              # music（只播放音乐）| whip（只有挥鞭子）| both（两者都有）
     music: aurora            # aurora | starlight | victory | custom
     customMusicUrl: ''       # music: custom 时使用的 http(s) 或 data 音频地址
     volume: 0.8              # 0 到 1
@@ -94,6 +109,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-plugin-task-complete-reminder
 | 字段 | 默认值 | 说明 |
 |---|---|---|
 | `enabled` | `true` | 是否启用任务完成提醒。设为 `false` 时整个插件静默。 |
+| `mode` | `both` | 提醒方式：`music`（只播放音乐）、`whip`（只有挥鞭子）、`both`（两者都有）。 |
 | `music` | `aurora` | 默认曲目：`aurora`、`starlight`、`victory` 或 `custom`；也可直接填写音频直链。若本地构建包含可选的 `dengdengdeng` 曲目，也可以填它。 |
 | `customMusicUrl` | `''` | `music` 为 `custom` 时使用的音频直链。 |
 | `volume` | `0.8` | 默认音量，范围 `0–1`；挥鞭音效也使用该音量。 |
@@ -107,7 +123,7 @@ npm install
 npm run build                  # 普通构建：存在本地可选曲目时会一并内联
 EXCLUDE_LOCAL_BGM=1 npm run build   # 公开发行构建：只内联三首原创曲目
 npm test                       # 清单、Host schema、资源内联与安全辅助文件检查
-node tools/browser-e2e.mjs --screenshots   # 13 个真实浏览器场景 + 刷新截图
+node tools/browser-e2e.mjs --screenshots   # 16 个真实浏览器场景 + 刷新截图
 ```
 
 重新生成内置资源（需要 Python + numpy 和 ffmpeg）：

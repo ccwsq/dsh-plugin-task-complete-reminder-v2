@@ -104,7 +104,7 @@
       this.rpcCalls = []
       this.nativeShake = Boolean(opts.nativeShake)
       this.rejectNextPlay = Boolean(opts.autoplayBlocked)
-      this.config = Object.assign({ enabled: true, music: 'aurora', customMusicUrl: '', volume: 0.8 }, opts.config || {})
+      this.config = Object.assign({ enabled: true, mode: 'both', music: 'aurora', customMusicUrl: '', volume: 0.8 }, opts.config || {})
       this.store = createStore(baseSnapshot(opts.sessions || [{ id: 'task-1', displayTitle: '重构登录模块', running: false }]))
       const store = this.store
       const ctx = {
@@ -191,6 +191,19 @@
     async chooseTrack(id) {
       this.click('[data-track="' + id + '"]')
       await new Promise((resolve) => setTimeout(resolve, 20))
+      return true
+    },
+
+    async chooseMode(id) {
+      this.click('[data-mode="' + id + '"]')
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      return true
+    },
+
+    async pointerDownOn(selector) {
+      const node = document.querySelector(selector)
+      if (!node) throw new Error('missing pointerdown target: ' + selector)
+      node.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true }))
       return true
     },
 
