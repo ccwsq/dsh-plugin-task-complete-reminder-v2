@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Complete Reminder - browser harness</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --dsw-font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      --dsw-alias-bg-base: #15161b;
+      --dsw-alias-bg-layer-1: #1c1e25;
+      --dsw-alias-bg-layer-2: #22242c;
+      --dsw-alias-bg-layer-3: #2b2e38;
+      --dsw-alias-label-primary: #f3f4f7;
+      --dsw-alias-label-secondary: #aeb4c0;
+      --dsw-alias-label-tertiary: #7e8797;
+      --dsw-alias-label-primary-inverted: #ffffff;
+      --dsw-alias-border-l1: rgba(255, 255, 255, 0.06);
+      --dsw-alias-border-l2: rgba(255, 255, 255, 0.12);
+      --dsw-alias-border-l3: rgba(255, 255, 255, 0.18);
+      --dsw-alias-bg-mask-1: rgba(4, 6, 12, 0.62);
+      --dsw-alias-brand-primary: #6f86ff;
+      --dsw-alias-button-primary-fill: #5671ff;
+      --dsw-alias-button-primary-hover: #4a63ea;
+      --dsw-alias-interactive-bg-hover: rgba(255, 255, 255, 0.07);
+      --dsw-alias-state-business-primary: #8ea1ff;
+      --dsw-alias-state-success-primary: #39ce91;
+      --dsw-alias-state-warn-label: #f0b24a;
+      --dsw-alias-state-warn-primary: #f0b24a;
+      --dsw-alias-state-error-primary: #ff7070;
+      --dsw-alias-link: #8ea1ff;
+      --dsw-radius-sm: 8px;
+      --dsw-radius-md: 10px;
+      --dsw-radius-lg: 14px;
+      --dsw-radius-xl: 22px;
+      --dsw-elevation-prominent: 0 24px 80px rgba(0, 0, 0, 0.52);
+      --dsw-focus-ring-width: 2px;
+      --dsw-focus-ring-color: #8ea1ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--dsw-alias-label-primary);
+      background: radial-gradient(1100px 620px at 75% -10%, #2a2d53 0%, transparent 60%), #15161b;
+      font-family: var(--dsw-font-family);
+    }
+    .mock-app { display: grid; grid-template-columns: 252px 1fr; min-height: 100vh; opacity: 0.6; filter: saturate(0.8); pointer-events: none; }
+    .mock-sidebar { padding: 26px 18px; background: #111217; border-right: 1px solid rgba(255,255,255,0.06); }
+    .mock-logo { font-weight: 700; font-size: 16px; margin-bottom: 26px; letter-spacing: -0.01em; }
+    .mock-item { height: 34px; border-radius: 9px; background: rgba(255,255,255,0.04); margin: 7px 0; width: 88%; }
+    .mock-item.active { background: rgba(111,134,255,0.22); width: 100%; }
+    .mock-main { padding: 38px 48px; max-width: 980px; }
+    .mock-title { font-size: 18px; font-weight: 600; margin-bottom: 22px; }
+    .mock-bubble { height: 54px; border-radius: 14px; background: #1d1f27; margin: 12px 0; width: 74%; }
+    .mock-bubble.short { width: 48%; margin-left: 26%; background: #26304c; }
+  </style>
+</head>
+<body>
+  <div class="mock-app">
+    <aside class="mock-sidebar">
+      <div class="mock-logo">DeepSeek Harness</div>
+      <div class="mock-item active"></div>
+      <div class="mock-item"></div>
+      <div class="mock-item"></div>
+      <div class="mock-item"></div>
+      <div class="mock-item"></div>
+    </aside>
+    <main class="mock-main">
+      <div class="mock-title">Workspace</div>
+      <div class="mock-bubble short"></div>
+      <div class="mock-bubble"></div>
+      <div class="mock-bubble"></div>
+      <div class="mock-bubble short"></div>
+    </main>
+  </div>
+  <script>
+    window.__ModuleLoader__ = {
+      mode: 'queue',
+      pendingQueue: [],
+      load(registration) { this.pendingQueue.push(registration) },
+    }
+    window.__harnessErrors = []
+    window.addEventListener('error', (event) => window.__harnessErrors.push(String(event.message || event.error)))
+    window.addEventListener('unhandledrejection', (event) => window.__harnessErrors.push(String(event.reason)))
+  </script>
+  <script src="/lib/client.js"></script>
+  <script src="/tests/browser-harness.js"></script>
+</body>
+</html>

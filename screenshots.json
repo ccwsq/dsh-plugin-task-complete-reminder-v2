@@ -1,0 +1,20 @@
+﻿{
+  "screenshots": [
+    {
+      "path": "docs/screenshots/reminder-popup.png",
+      "caption": { "zh": "任务完成时的提醒弹窗与音乐", "en": "Completion popup with reminder music" }
+    },
+    {
+      "path": "docs/screenshots/v2-whip-corner.png",
+      "caption": { "zh": "音乐结束仍未关闭时，右下角出现原创角色挥舞鞭子", "en": "A corner character waves a whip when the music ends with the popup still open" }
+    },
+    {
+      "path": "docs/screenshots/v2-shout.png",
+      "caption": { "zh": "挥鞭结束后弹出「赶紧干活」并震动窗口", "en": "After the whipping, 赶紧干活 appears and the window shakes" }
+    },
+    {
+      "path": "docs/screenshots/music-settings.png",
+      "caption": { "zh": "更换提醒音乐与音量", "en": "Change reminder music and volume" }
+    }
+  ]
+}

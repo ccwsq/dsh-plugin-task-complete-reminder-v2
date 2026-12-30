@@ -1,0 +1,6 @@
+﻿# Task Complete Reminder v2 bundle layer.
+# One Loader row activates both the Host face (config + native shake RPC)
+# and the browser face (`dsh.client` -> ./client).
+- insert:
+    - id: task-complete-reminder-v2
+      name: dsh-plugin-task-complete-reminder-v2

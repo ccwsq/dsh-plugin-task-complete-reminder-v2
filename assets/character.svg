@@ -1,0 +1,123 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 360" role="img" aria-label="Original chibi tiger supervisor cracking a whip">
+  <defs>
+    <linearGradient id="dsh-tcr-v2-fur" x1="104" y1="42" x2="236" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffc65a"/>
+      <stop offset="0.55" stop-color="#ff9f2e"/>
+      <stop offset="1" stop-color="#ef7b16"/>
+    </linearGradient>
+    <linearGradient id="dsh-tcr-v2-vest" x1="110" y1="214" x2="231" y2="314" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#34456b"/>
+      <stop offset="1" stop-color="#1b2542"/>
+    </linearGradient>
+    <linearGradient id="dsh-tcr-v2-muzzle" x1="120" y1="150" x2="222" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#ffe7bc"/>
+    </linearGradient>
+    <linearGradient id="dsh-tcr-v2-whip" x1="256" y1="204" x2="292" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6b3817"/>
+      <stop offset="0.55" stop-color="#8f5125"/>
+      <stop offset="1" stop-color="#4a260f"/>
+    </linearGradient>
+    <radialGradient id="dsh-tcr-v2-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffcf5a" stop-opacity="0.32"/>
+      <stop offset="0.7" stop-color="#ff9e2e" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ff9e2e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="dsh-tcr-v2-soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <circle cx="170" cy="202" r="168" fill="url(#dsh-tcr-v2-glow)"/>
+  <ellipse cx="172" cy="340" rx="122" ry="16" fill="#111827" opacity="0.20"/>
+
+  <!-- tail -->
+  <path d="M230 286 C272 288 295 270 292 245 C290 228 276 223 268 234 C281 239 278 257 257 267 C244 273 230 269 220 273 Z" fill="url(#dsh-tcr-v2-fur)" stroke="#b65c12" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M253 286 C265 280 274 271 278 260" fill="none" stroke="#7d3c0d" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- feet -->
+  <ellipse cx="132" cy="326" rx="39" ry="21" fill="#1b2438" stroke="#101727" stroke-width="4"/>
+  <ellipse cx="208" cy="326" rx="39" ry="21" fill="#1b2438" stroke="#101727" stroke-width="4"/>
+  <path d="M112 332 Q132 338 152 332" fill="none" stroke="#405174" stroke-width="4" stroke-linecap="round"/>
+  <path d="M188 332 Q208 338 228 332" fill="none" stroke="#405174" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- body / suit -->
+  <path d="M120 224 C113 246 108 275 111 294 C115 314 139 322 170 322 C201 322 225 314 229 294 C232 275 227 246 220 224 C205 214 135 214 120 224 Z" fill="url(#dsh-tcr-v2-vest)" stroke="#101727" stroke-width="4"/>
+  <path d="M148 217 L192 217 L170 255 Z" fill="#f6f8ff"/>
+  <path d="M164 222 L176 222 L183 250 L170 264 L157 250 Z" fill="#e5484d" stroke="#a82c32" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M160 250 L180 250 M168 264 L168 306" fill="none" stroke="#1a2239" stroke-width="2.2" opacity="0.45"/>
+  <circle cx="170" cy="276" r="4.2" fill="#ffd166" stroke="#9e6b15" stroke-width="1.5"/>
+  <circle cx="170" cy="293" r="4.2" fill="#ffd166" stroke="#9e6b15" stroke-width="1.5"/>
+  <path d="M126 231 C120 245 117 264 119 282" fill="none" stroke="#6077a8" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- worker badge on chest -->
+  <g transform="translate(132 246) rotate(-7)">
+    <rect x="-23" y="-12" width="46" height="24" rx="7" fill="#ffd65a" stroke="#9e6b15" stroke-width="2.5"/>
+    <path d="M-12 -4 H12 M-12 3 H7" stroke="#7b4b0b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- left arm on hip -->
+  <path d="M123 229 C103 238 97 258 115 271" fill="none" stroke="url(#dsh-tcr-v2-vest)" stroke-width="25" stroke-linecap="round"/>
+  <circle cx="121" cy="275" r="14.5" fill="url(#dsh-tcr-v2-fur)" stroke="#b65c12" stroke-width="3.5"/>
+  <path d="M114 276 Q121 281 128 275" fill="none" stroke="#a8500d" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- ears behind head -->
+  <path d="M94 82 C74 55 69 29 80 15 C105 20 131 37 147 58 Z" fill="url(#dsh-tcr-v2-fur)" stroke="#b65c12" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M101 67 C91 49 88 34 90 27 C104 31 120 43 132 56 Z" fill="#ffb6a3"/>
+  <path d="M246 82 C266 55 271 29 260 15 C235 20 209 37 193 58 Z" fill="url(#dsh-tcr-v2-fur)" stroke="#b65c12" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M239 67 C249 49 252 34 250 27 C236 31 220 43 208 56 Z" fill="#ffb6a3"/>
+
+  <!-- head -->
+  <circle cx="170" cy="143" r="90" fill="url(#dsh-tcr-v2-fur)" stroke="#b65c12" stroke-width="4.5"/>
+  <!-- forehead and cheek stripes -->
+  <path d="M149 62 L158 90 M170 55 L170 86 M191 62 L182 90" fill="none" stroke="#97470e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M88 151 L112 158 M92 172 L113 175 M252 151 L228 158 M248 172 L227 175" fill="none" stroke="#97470e" stroke-width="7" stroke-linecap="round"/>
+  <!-- muzzle -->
+  <ellipse cx="170" cy="190" rx="61" ry="43" fill="url(#dsh-tcr-v2-muzzle)" stroke="#e5b36c" stroke-width="2.5"/>
+  <path d="M160 170 Q170 161 180 170 Q177 180 170 182 Q163 180 160 170 Z" fill="#5a2a12"/>
+  <path d="M170 182 L170 190" stroke="#5a2a12" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- determined face shown while whipping -->
+  <g class="dsh-tcr-face-whip">
+    <ellipse cx="134" cy="137" rx="10" ry="14" fill="#2d180c"/>
+    <ellipse cx="206" cy="137" rx="10" ry="14" fill="#2d180c"/>
+    <circle cx="137" cy="132" r="3.3" fill="#ffffff"/>
+    <circle cx="203" cy="132" r="3.3" fill="#ffffff"/>
+    <path d="M115 115 Q132 111 149 125" fill="none" stroke="#6f350d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M225 115 Q208 111 191 125" fill="none" stroke="#6f350d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M150 203 Q170 209 190 202" fill="none" stroke="#6b3412" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- shouting face shown when the line appears -->
+  <g class="dsh-tcr-face-shout">
+    <path d="M119 140 Q134 128 149 140 Q134 149 119 140 Z" fill="#2d180c"/>
+    <path d="M221 140 Q206 128 191 140 Q206 149 221 140 Z" fill="#2d180c"/>
+    <circle cx="138" cy="138" r="2.8" fill="#ffffff"/>
+    <circle cx="202" cy="138" r="2.8" fill="#ffffff"/>
+    <path d="M110 112 L148 129 M230 112 L192 129" fill="none" stroke="#6f350d" stroke-width="9" stroke-linecap="round"/>
+    <path d="M146 191 Q170 180 194 191 Q193 224 170 227 Q147 224 146 191 Z" fill="#571a1a" stroke="#6b3412" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M157 216 Q170 206 183 216 Q179 224 170 225 Q161 224 157 216 Z" fill="#ff7b7b"/>
+    <path d="M150 192 L158 192 L154 201 Z M190 192 L182 192 L186 201 Z" fill="#ffffff"/>
+  </g>
+
+  <!-- anger mark -->
+  <g class="dsh-tcr-anger" transform="translate(236 76)">
+    <path d="M-10 -1 Q-4 -4 -1 -10 M1 -1 Q4 -4 10 -1 M1 1 Q4 4 1 10 M-1 1 Q-4 4 -10 1" fill="none" stroke="#e53935" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- raised arm and whip (animated) -->
+  <g class="dsh-tcr-arm-swing">
+    <path d="M214 230 C244 226 258 213 263 197" fill="none" stroke="url(#dsh-tcr-v2-vest)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M250 211 L264 207" stroke="#ffd166" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="264" cy="193" r="15.5" fill="url(#dsh-tcr-v2-fur)" stroke="#b65c12" stroke-width="3.5"/>
+    <!-- whip -->
+    <g class="dsh-tcr-whip-group">
+      <path d="M257 202 L284 158" fill="none" stroke="url(#dsh-tcr-v2-whip)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M260 198 L282 160" fill="none" stroke="#d4935b" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+      <path d="M270 180 L280 186" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+      <path d="M286 156 C350 136 410 104 420 56 C428 20 392 -2 350 12 C308 26 281 61 283 97 C285 125 315 141 342 125 C364 112 368 82 348 70 C333 61 314 69 311 86" fill="none" stroke="#6b3817" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M286 156 C350 136 410 104 420 56 C428 20 392 -2 350 12 C308 26 281 61 283 97" fill="none" stroke="#c07a43" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+      <path d="M311 86 l-16 2 l10 -12 z" fill="#e53935" stroke="#8f1f1b" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

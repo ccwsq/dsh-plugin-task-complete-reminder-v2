@@ -1,0 +1,84 @@
+{
+  "name": "dsh-plugin-task-complete-reminder-v2",
+  "version": "2.0.0",
+  "description": "Task completion popup with reminder music, then a corner whip-cracking character, a \"赶紧干活\" shout and a native DSH window shake if the popup is left open when the music ends. Publisher: mike wen.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "task-complete",
+    "notification",
+    "reminder",
+    "music",
+    "strict",
+    "whip"
+  ],
+  "author": "mike wen",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "src",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "assets/music/*.mp3",
+    "!assets/music/dengdengdeng.mp3",
+    "assets/sfx/*.mp3",
+    "assets/character.svg",
+    "assets/win/*.ps1",
+    "screenshots.json",
+    "docs/DETAIL*.md",
+    "docs/screenshots/*.png",
+    "tools/generate_music.py",
+    "tools/generate_whip_sfx.py",
+    "tools/browser-e2e.mjs",
+    "scripts/build.mjs",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-connection"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.5 <0.4.0"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "prepack": "npm run build",
+    "test:browser": "node tools/browser-e2e.mjs"
+  },
+  "homepage": "https://github.com/ccwsq/dsh-plugin-task-complete-reminder-v2#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ccwsq/dsh-plugin-task-complete-reminder-v2.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ccwsq/dsh-plugin-task-complete-reminder-v2/issues"
+  }
+}

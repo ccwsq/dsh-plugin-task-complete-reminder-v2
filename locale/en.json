@@ -1,0 +1,7 @@
+﻿{
+  "meta": {
+    "title": "Task complete reminder v2 (get back to work)",
+    "description": "Shows a music popup when a task finishes. If it is still open when the music ends, the popup disappears, a corner character cracks a whip with the line 赶紧干活, and the DSH window shakes.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+*.tgz
+.DS_Store
+Thumbs.db
+
+# Optional local-only third-party audio; not part of the public package
+assets/music/dengdengdeng.mp3
